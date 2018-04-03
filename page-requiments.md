@@ -11,5 +11,18 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 
 # 1) Password Entropy
 
-|REQUIREMENT    |   DESIGN|DESCRIPTION|
+|REQUIREMENT    |   DESIGN|NOTES|
+|---|---|---|
+|The class should have a default (and base) password entropy setting, for which if any weaker one is set shall not be accepted.| private array attribute| The array indices int min_pass_len|array uppercase bool toggle int min_upper_len | array lowercase bool toggle int min_lower_len| array numbers bool toggle int min_numbers_len|array special bool toggle int       min_special_len|final protected bool override attribute|private initialize base entropy|final protected get base entropy, returns the entropy array as an array|minimum password length|the uppercase settings|
+
+
+
+
+ 
+   
+
+
+
+
+
 
