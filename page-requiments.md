@@ -24,7 +24,20 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 | | final protected get base entropy, returns the entropy array as an array | method to initialize the base entropy to the default settings which are a minimum requirement | method to return the base entropy data structure |
 | The user defined entropy setting should be a mirror of the base entropy setting | private array attribute|store udf settings |
 | |final protected set udf entropy, accepts array or object implementing Array Access interface | method to store a user array of requirements |  
-| |final protected get udf entropy, returns the entropy array as an arr | return the udf entropy array as an array |
+| | final protected get udf entropy, returns the entropy array as an arr | return the udf entropy array as an array |
+| There should be a flag that allows the use of this base password entropy setting to be overridden, to check if the udf is weaker and revert to the base, or to return an error if udf setting is not of required level |  final protected set base entropy override | set the toggle flag that switches base entropy enforcement on or off | 
+| | final protected get base entropy override | get the current value of the toggle flag that switches base entropy enforcement on or off |
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found in a password |  private array  or implements Array Interface entropyValidationResults | store results of the validation as we perform them one by one | 
+| | get entropyValidationResults |  Get entropy validation results from the private array |
+| | final protected validate entropy | validate the entropy of a provided password | 
+| | private regex build pattern | build a snippet of regex for validation |
+
+
+
+
+
+ 
+
 
 
 
