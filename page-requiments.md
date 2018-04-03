@@ -15,7 +15,7 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 |---| ---| ---|
 | The class should have a default (and base) password entropy setting, for which if any weaker one is set shall not be accepted. | private array attribute | store default settings |
 | |The array indices int min_pass_len | minimum password length | 
-| |array uppercase bool toggle int min_upper_len | the uppercase settings | | toggle this on or off | number of chars required of upper,or means no restriction (at least one) |
+| |array uppercase bool toggle int min_upper_len | the uppercase settings | toggle this on or off | number of chars required of upper,or means no restriction (at least one) |
 | |array lowercase bool toggle int min_lower_len | the lowercase settings | toggle this on or off | number of chars required of lower, or 0 means no restriction (at least one) |
 | |array numbers bool toggle int min_numbers_len | the numbers settings | toggle this on or off | number of digits required of numbers, or 0 means no restriction (at least one) |
 | |array special bool toggle int min_special_len  | the special character settings | toggle this on or off | number of  special chars required of lower, or 0 means no restriction (at least one) |
