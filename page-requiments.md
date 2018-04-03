@@ -15,14 +15,14 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 |---| ---| ---|
 | The class should have a default (and base) password entropy setting, for which if any weaker one is set shall not be accepted. | private array attribute | store default settings |
 | |The array indices int min_pass_len | minimum password length | 
-| |array uppercase bool toggle int min_upper_len | the uppercase settings | toggle this on or off | number of chars required of upper,or means no restriction (at least one) |
-| |array lowercase bool toggle int min_lower_len | the lowercase settings | toggle this on or off | number of chars required of lower, or 0 means no restriction (at least one) |
-| |array numbers bool toggle int min_numbers_len | the numbers settings | toggle this on or off | number of digits required of numbers, or 0 means no restriction (at least one) |
-| |array special bool toggle int min_special_len  | the special character settings | toggle this on or off | number of  special chars required of lower, or 0 means no restriction (at least one) |
+| |array uppercase bool toggle int min_upper_len | the uppercase settings, toggle this on or off , number of chars required of upper,or means no restriction (at least one) |
+| |array lowercase bool toggle int min_lower_len | the lowercase settings , toggle this on or off , number of chars required of lower, or 0 means no restriction (at least one) |
+| |array numbers bool toggle int min_numbers_len | the numbers settings , toggle this on or off , number of digits required of numbers, or 0 means no restriction (at least one) |
+| |array special bool toggle int min_special_len  | the special character settings  toggle this on or off  number of  special chars required of lower, or 0 means no restriction (at least one) |
 | | final protected bool override attribute |
 | | private initialize base entropy | allow the base entropy usage to be overridden e.g. in a case where we are not in production environment |
-| | final protected get base entropy, returns the entropy array as an array | method to initialize the base entropy to the default settings which are a minimum requirement | method to return the base entropy data structure |
-| The user defined entropy setting should be a mirror of the base entropy setting | private array attribute|store udf settings |
+| | final protected get base entropy, returns the entropy array as an array | method to initialize the base entropy to the default settings which are a minimum requirement  method to return the base entropy data structure |
+| The user defined entropy setting should be a mirror of the base entropy setting | private array attribute store udf settings |
 | |final protected set udf entropy, accepts array or object implementing Array Access interface | method to store a user array of requirements |  
 | | final protected get udf entropy, returns the entropy array as an arr | return the udf entropy array as an array |
 | There should be a flag that allows the use of this base password entropy setting to be overridden, to check if the udf is weaker and revert to the base, or to return an error if udf setting is not of required level |  final protected set base entropy override | set the toggle flag that switches base entropy enforcement on or off | 
