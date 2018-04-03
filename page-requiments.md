@@ -23,7 +23,7 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 ||private initialize base entropy|allow the base entropy usage to be overridden e.g. in a case where we are not in production environment|
 ||final protected get base entropy, returns the entropy array as an array|method to initialize the base entropy to the default settings which are a minimum requirement||method to return the base entropy data structure|
 
-|The user defined entropy setting should be a mirror of the base entropy setting|private array attribute|store udf settings|
+||The user defined entropy setting should be a mirror of the base entropy setting|private array attribute|store udf settings|
 
 
 
