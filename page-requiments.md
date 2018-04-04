@@ -12,7 +12,7 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 # 1) Password Entropy
 
 |REQUIREMENT    |   DESIGN|NOTES|
-|---| ---| ---|
+|---|---|---|
 | The class should have a default (and base) password entropy setting, for which if any weaker one is set shall not be accepted. | private array attribute | store default settings |
 | |The array indices int min_pass_len | minimum password length | 
 | |array uppercase bool toggle int min_upper_len | the uppercase settings -toggle this on or off ,number of chars required of upper,or means no restriction (at least one) |
@@ -34,18 +34,29 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 
 
  The base entropy setting should be an array 
- The base entropy setting array should contain minimum password length in characters 
+
+ The base entropy setting array should contain minimum password length in characters
+ 
  The base entropy setting should contain an array for toggling whether to require uppercase letters and also a setting for the minimum number of uppercase letters, if needed 
+
   The base entropy setting should contain an array for toggling whether to require lowercase letters and also a setting for the minimum number of lowercase letters, if needed 
+
  The base entropy setting should contain an array for toggling whether to require numbers and also a setting for the minimum number of numbers, if needed 
- The base entropy setting should contain an array for toggling whether to require special characters and also a setting for the minimum number of special characters, if needed 
- The base entropy setting should contain an array for toggling whether to require that the username shall not be part of the password 
+
+ The base entropy setting should contain an array for toggling whether to require special characters and also a setting for the minimum number of special characters, if needed
+ 
+ The base entropy setting should contain an array for toggling whether to require that the username shall not be part of the password
+ 
  The base entropy setting should contain an array for toggling whether to require that part of the users name shall not be part of the password
+
  For any setting that can be toggled and also has a minimum number of characters required, a value of 0 means that we are not regulating the minimum number of characters that should be included.
+
  The user defined (udf) entropy setting should be injected to the class as an array or any object that implements the array interface
-_Stage 2: Allow one to define the percentage of the username or users name that cannot match the password_ 
-_Stage 2: The password should not be, or contain an anagram of the username or part of the users name_ 
-_Stage 2: Combination of anagram and percentage use can be used (this is very extreme and could lead to password fatigue :P)_ 
+
+Stage 2: Allow one to define the percentage of the username or users name that cannot match the password 
+Stage 2: The password should not be, or contain an anagram of the username or part of the users name
+Stage 2: Combination of anagram and percentage use can be used (this is very extreme and could lead to password fatigue :P)
+ 
 _passwords must be at least six characters long._
 _Passwords must contain at least three of the following four classes of characters_
            _Upper case letters (A, B, C, ... Z)_ 
@@ -57,12 +68,11 @@ _Passwords must contain at least three of the following four classes of characte
 # 2) Simultaneous Logins
 
 |REQUIREMENT | DESIGN|NOTES|
-
-|--- |---| ---|
-| Add ability to choose number of simultaneous logins allowed for users | private userSimultaneousLogins(with setter and getter) | Attribute that stores the users simultanesous login limit, whose default is 1 | 
-| | private group Simultaneous Logins(with setter and getter) | Attribute that stores the groups simultaneous login limit, whose default is 0 (all users in a group can access) | 
-| | private max User Simultaneous Logins (with setter and getter | Attribute that stores maximum simultaneous logins user can have. This defaults to 2 | 
-| |  private max Group Simultaneous Logins(with setter and getter) | Attribute that stores maximum simultaneous logins group users can have. This defaults to 0. No maximum (allow all users in the group) | 
+|---|---|---|
+| Add ability to choose number of simultaneous logins allowed for users. | private user Simultaneous Logins(with setter and getter) | Attribute that stores the users simultaneous login limit, whose default is 1 | 
+| | Private group Simultaneous Logins(with setter and getter) | Attribute that stores the groups simultaneous login limit, whose default is 0 (all users in a group can access) |
+| | Private max User Simultaneous Logins (with setter and getter) | Attribute that stores maximum simultaneous logins user can have. This defaults to 2 | 
+| | Private max Group Simultaneous Logins(with setter and getter) | Attribute that stores maximum simultaneous logins group users can have. This defaults to 0. No maximum (allow all users in the group) | 
 
 
 
