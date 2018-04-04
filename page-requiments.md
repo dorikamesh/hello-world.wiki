@@ -34,6 +34,19 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 
 ## 2) Simultaneous Logins
 
+REQUIREMENT    |    DESIGN|NOTES
+
+|--- |---| ---|
+| Add ability to choose number of simultaneous logins allowed for users | private userSimultaneousLogins(with setter and getter) | Attribute that stores the users simultanesous login limit, whose default is 1 | 
+| private group Simultaneous Logins(with setter and getter) | Attribute that stores the groups simultaneous login limit, whose default is 0 (all users in a group can access) | 
+| private max User Simultaneous Logins (with setter and getter | Attribute that stores maximum simultaneous logins user can have. This defaults to 2 | 
+|  private max Group Simultaneous Logins(with setter and getter) | Attribute that stores maximum simultaneous logins group users can have. This defaults to 0. No maximum (allow all users in the group) | 
+
+
+
+
+
+
 
 
 
