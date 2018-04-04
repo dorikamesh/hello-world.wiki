@@ -77,7 +77,8 @@ _Passwords must contain at least three of the following four classes of characte
 | | final protected validate Max logins | validate the validity of  the max logins |
 
 # 3) Login Devices
-
+| REQUIREMENT | DESIGN|NOTES|
+|---|---|---|
 
 
 
