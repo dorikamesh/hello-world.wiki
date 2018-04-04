@@ -88,6 +88,12 @@ _Passwords must contain at least three of the following four classes of characte
 # 4) Login Host / IP
 | REQUIREMENT |DESIGN|NOTES|
 |---|---|---|
+| Add ability to choose user allowed login IP/host | private array / (Implements Array Interface)user Hosts(with setter and getter) | Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices|
+  - hosts
+  - addresses
+
+
+
 
 
 
