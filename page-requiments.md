@@ -73,6 +73,14 @@ _Passwords must contain at least three of the following four classes of characte
 | | Private group Simultaneous Logins(with setter and getter) | Attribute that stores the groups simultaneous login limit, whose default is 0 (all users in a group can access) |
 | | Private max User Simultaneous Logins (with setter and getter) | Attribute that stores maximum simultaneous logins user can have. This defaults to 2 | 
 | | Private max Group Simultaneous Logins(with setter and getter) | Attribute that stores maximum simultaneous logins group users can have. This defaults to 0. No maximum (allow all users in the group) | 
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the maximum allowed logins | private array  or implements Array Interface max login Validation Results | store results of the validation as |  Get entropy validation results from the private array | 
+| | final protected validate Max logins | validate the validity of  the max logins |
+
+# 3) Login Devices
+
+
+
+
 
 
 
