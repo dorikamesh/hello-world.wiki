@@ -32,6 +32,7 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 | | final protected validate entropy | validate the entropy of a provided password | 
 | | private regex build pattern | build a snippet of regex for validation |
 
+## 2) Simultaneous Logins
 
 
 
