@@ -1,16 +1,19 @@
 
-**# 1) Stage One**
-**## a) Initialization**
+# **1) Stage One**
+## **a) Initialization**
 
 **Facilitate use of a user Profile Map that maps this services settings to the frameworks in use, e.g. Cu-bi, CodeIgneiter, CakePHP user profile objects/arrays**
-**| Initialization |**
-**|REQUIREMENT | DESIGN|DESCRIPTION|**
+
+**Initialization**
+
+| REQUIREMENT | DESIGN|DESCRIPTION |
 |---|---|---|
 | **The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset **| private array userprofile | an array to store all the users data |
 | | final protected initializeProfile|a method which initializes the users data, as well as validate it. It is key as it initializes the service with external data. User must manipulate their userprofile map to enable this service utilize it |
 
-**# 1) Password Entropy**
-**|REQUIREMENT | DESIGN|NOTES|**
+# **1) Password Entropy**
+
+| REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
 | The class should have a **default** (and base) password entropy setting, for which if any weaker one is set shall not be accepted. | private array attribute | store default settings |
 | |The array indices int min_pass_len | minimum password length | 
@@ -64,8 +67,9 @@ _Passwords must contain at least three of the following four classes of characte
            _Non-alphanumeric characters (punctuation symbols)_ 
  _Passwords can not match your username or part of your full name listed for the account._ 
 
-**# 2) Simultaneous Logins**
-**|REQUIREMENT | DESIGN|NOTES|**
+# **2) Simultaneous Logins**
+
+| REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
 | **Add ability to choose number of simultaneous logins allowed for users.** | private user Simultaneous Logins(with setter and getter) | Attribute that stores the users simultaneous login limit, whose default is 1 | 
 | | Private group Simultaneous Logins(with setter and getter) | Attribute that stores the groups simultaneous login limit, whose default is 0 (all users in a group can access) |
@@ -74,8 +78,8 @@ _Passwords must contain at least three of the following four classes of characte
 | There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the maximum allowed logins | private array  or implements Array Interface max login Validation Results | store results of the validation as |  Get entropy validation results from the private array | 
 | | final protected validate Max logins | validate the validity of  the max logins |
 
-**# 3) Login Devices**
-**| REQUIREMENT | DESIGN|NOTES**|
+# **3) Login Devices**
+| REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
 | **Add ability to choose the  particular devices users are supposed to log in from** | private array / (Implements Array Interface)user Devices(with setter and getter) | Attribute that stores the devices user is allowed to login from . Default is 1, which means any device. 0 means none of the devices in a device group. Device groups are OS (operating system), Browsers, Tablets, Mobiles |
 | | private array / (Implements Array Interface)group Devices(with setter and getter) | Attribute that stores the devices user is allowed to login from. Default is 1, which means any device. 0 means none of the devices in a device group. Device groups are OS (operating system), Browsers, Tablets, Mobiles. All user groups will be analyzed and the strongest group chosen e.g. guest profile cannot overdo stronger profile |
@@ -83,28 +87,86 @@ _Passwords must contain at least three of the following four classes of characte
 | | get user device Validation Results | Get user device validation results from the private array | 
 | | final protected validate user Devices | validate the validity of  the allowed devices |
 
-**# 4) Login Host / IP**
-**| REQUIREMENT |DESIGN|NOTES|**
+# **4) Login Host / IP**
+
+| REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
-| Add ability to choose user allowed login IP/host | private array / (Implements Array Interface)user Hosts(with setter and getter) | Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices|
-  - hosts
-  - addresses
+| **Add ability to choose user allowed login IP/host** | private array / (Implements Array Interface)user Hosts(with setter and getter) | Attribute that stores the hosts a group is allowed to log in from. Can be IP addresses or host names (We’ll need to call helper function to validate these names). | 
 | | private array / (Implements Array Interface)group Hosts(with setter and getter) | 
 | There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the allowed login hosts |  private array or implements Array Interface host Validation Results | store results of the validation as we perform them one by one |
 | | get host Validation Results | Get user device validation results from the private array |
 | | final protected validate user Hosts | validate the validity of  the allowed devices |
 
-Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices
   - hosts
-  - addresses 10
+  - addresses
 
 **5), 6) and 7)  Allowed Login Days and Time, and Tenor**
-| REQUIREMENT | DESIGN|NOTES|
+
+| REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
-| Add ability to choose user  allowed login days and time | private array / (Implements Array Interface) user Days(with setter and getter) | The days a user is allowed to log in. These are 0-6, with 0 being Monday. Should have indices of 0,1,2,3,4,5,6 | 
+| **Add ability to choose user  allowed login days and time** | private array / (Implements Array Interface) user Days(with setter and getter) | The days a user is allowed to log in. These are 0-6, with 0 being Monday. Should have indices of 0,1,2,3,4,5,6 | 
 | | private array / (Implements Array Interface) group Days(with setter and getter) | These are the days a users group is allowed to log in. These are 0-6. They will be aggregated to determine total login days e.g. can be allowed to log in Monday to wed in accounts, and Thur to Fri in risk (intern), accumulating in Mon to Fri access | 
-| |  private array / (Implements Array Interface) user Time(with setter and getter) | The start and end time of a users log in allowance. Array indices are “start” and “end”, which take time string e.g. 07:00 and 23:59. These supercede group times |
-| | private array / (Implements Array Interface) group Time(with setter and getter) | The start and end time of a users log in allowance. Array indices are “start” and “end”, which take time string e.g. 07:00 and 23:59 | * Stage 2. Allow identifyign which group profile is in the current session, including resolving conflicts with multiple groups allowed based on day and time. Before |
+| |  private array / (Implements Array Interface) user Time(with setter and getter) | The start and end time of a users log in allowance. Array indices are “start” and “end”, which take time string e.g. 07:00 and 23:59. These super-cede group        times | 
+| |  private array / (Implements Array Interface) group Time(with setter and getter) |  * Stage 2. Allow identifying which group profile is in the current session, including resolving conflicts with multiple groups allowed based on day and time. Before |
+| | private integer user Tenor(with setter and getter) |  This is an integer, representing the  groups tenor. 0 means permanent users and is the default. | 
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed | private array or implements Array Interface host Validation Results | store results of the validation as we perform them one by one |
+| | get host Validation Results | Get user device validation results from the private array |
+| |  final protected validate user Hosts | validate the validity of  the allowed devices |
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - addresses 12
+
+**# 8) Password reset application (EXTENDS i) Password Entropy)**
+
+| REQUIREMENT |DESIGN|NOTES |
+|---|---|---|
+| **Add ability to reset a users password** | private string default Password (with setter and getter) | The default password to which users passwords are set |
+| | Private string reset Password (with setter and getter) | A reset password, manually typed in by the admin, or generated by system random password generator  * Stage 2. Allow inbuilt random password generator, configurable to varioius entropies
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed |  private array or implements Array Interface reset Validation Results | store results of the validation as we perform them one by one |
+| | get reset Validation Results | Get user device validation results from the private array |
+| | final protected validate password Reset |  validate the validity of  the password reset |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -112,36 +174,3 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
- 
-   
-
-
-
-
-
-
