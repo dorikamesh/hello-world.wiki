@@ -32,9 +32,31 @@ Facilitate use of a userProfileMap that maps this services settings to the frame
 | | final protected validate entropy | validate the entropy of a provided password | 
 | | private regex build pattern | build a snippet of regex for validation |
 
-## 2) Simultaneous Logins
 
-REQUIREMENT    |    DESIGN|NOTES
+ The base entropy setting should be an array 
+ The base entropy setting array should contain minimum password length in characters 
+ The base entropy setting should contain an array for toggling whether to require uppercase letters and also a setting for the minimum number of uppercase letters, if needed 
+  The base entropy setting should contain an array for toggling whether to require lowercase letters and also a setting for the minimum number of lowercase letters, if needed 
+ The base entropy setting should contain an array for toggling whether to require numbers and also a setting for the minimum number of numbers, if needed 
+ The base entropy setting should contain an array for toggling whether to require special characters and also a setting for the minimum number of special characters, if needed 
+ The base entropy setting should contain an array for toggling whether to require that the username shall not be part of the password 
+ The base entropy setting should contain an array for toggling whether to require that part of the users name shall not be part of the password
+ For any setting that can be toggled and also has a minimum number of characters required, a value of 0 means that we are not regulating the minimum number of characters that should be included.
+ The user defined (udf) entropy setting should be injected to the class as an array or any object that implements the array interface
+_Stage 2: Allow one to define the percentage of the username or users name that cannot match the password_ 
+_Stage 2: The password should not be, or contain an anagram of the username or part of the users name_ 
+_Stage 2: Combination of anagram and percentage use can be used (this is very extreme and could lead to password fatigue :P)_ 
+_passwords must be at least six characters long._
+_Passwords must contain at least three of the following four classes of characters_
+           _Upper case letters (A, B, C, ... Z)_ 
+           _Lower case letters (a, b, c, ... z)_ 
+           _Numbers (0, 1, 2 ... 9)_ 
+           _Non-alphanumeric characters (punctuation symbols)_ 
+ _Passwords can not match your username or part of your full name listed for the account._ 
+
+# 2) Simultaneous Logins
+
+|REQUIREMENT | DESIGN|NOTES|
 
 |--- |---| ---|
 | Add ability to choose number of simultaneous logins allowed for users | private userSimultaneousLogins(with setter and getter) | Attribute that stores the users simultanesous login limit, whose default is 1 | 
