@@ -79,6 +79,17 @@ _Passwords must contain at least three of the following four classes of characte
 # 3) Login Devices
 | REQUIREMENT | DESIGN|NOTES|
 |---|---|---|
+| Add ability to choose the  particular devices users are supposed to log in from | private array / (Implements Array Interface)user Devices(with setter and getter) | Attribute that stores the devices user is allowed to login from . Default is 1, which means any device. 0 means none of the devices in a device group. Device groups are OS (operating system), Browsers, Tablets, Mobiles |
+| | private array / (Implements Array Interface)group Devices(with setter and getter) | Attribute that stores the devices user is allowed to login from. Default is 1, which means any device. 0 means none of the devices in a device group. Device groups are OS (operating system), Browsers, Tablets, Mobiles. All user groups will be analyzed and the strongest group chosen e.g. guest profile cannot overdo stronger profile |
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the allowed login devices | private array or implements Array Interface user device Validation Results | store results of the validation as we perform them one by one | 
+| | get user device Validation Results | Get user device validation results from the private array | 
+| | final protected validate user Devices | validate the validity of  the allowed devices |
+
+# 4) Login Host / IP
+| REQUIREMENT |DESIGN|NOTES|
+|---|---|---|
+
+
 
 
 
