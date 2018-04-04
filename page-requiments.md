@@ -128,25 +128,25 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 | | get reset Validation Results | Get user device validation results from the private array |
 | | final protected validate password Reset |  validate the validity of  the password reset |
 
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - addresses 13
 
+**# 9) Ability to AUTOMATICALLY lock out a users account based on violations**
+| REQUIREMENT |DESIGN|NOTES |
+|---|---|---|
+| **Lock out a users account (and optionally for a period of time or until an admin unlocks it) based on violation of system rules **| private integer seconds Lockout (with setter and getter) | The number of seconds for which to lockout a users account |  
+| | Private integer attempts Thresh hold (with setter and getter) | The thresh hold of user login attempts at which a users account is locked out |
+| |  private array or implements Array Interface user Lockout Rules | The sytem rules for which a user may be locked out for. have indices for 
+   - attempts
+   - location   The attempts counter must be incremented on each violation of rules in all validations. And the lockout 
+ Validation Results method called to evaluate whether the user account should be locked
+| | private function lock User | Lock the user after violation of rules |
+| | protected function unlock User | Unlock user before expiry of lock period, or on notification to administrator |
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed | private array or implements Array Interface lockout Validation Results |store results of the validation as we perform them one by one |  
+| | get lockout Validation Results | Get user lockout validation results from the private array |
+| | final protected validate lockout | validate the validity of  the users lockout situation |
 
 
 
