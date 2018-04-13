@@ -158,7 +158,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 | |  private function set Authentication Method By OS() |
 | | private function set Authentication Method By Browser() |
 | | private function set Authentication Method By Device() |
-| | private array or implements Array Interface supported Authentication Methods | Indices are (defined constants or enums)- PASSWORD - LDAP - OATH_TOKEN GRID - OATH_HOT P - OATH_TOT P - SECURED |
+| | private array or implements Array Interface supported Authentication Methods | Indices are (defined constants or enums)- * PASSWORD - LDAP - OATH_TOKEN GRID - OATH_HOT P - OATH_TOT P - SECURED |
 | | protected function authenticate Login() | This method implements strategy pattern by deciding which authentication methodology to call based on the settings |
 | | private function authenticate Password Login() | 
 | | private function authenticate Ldap Login() |
@@ -168,11 +168,95 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 | | private function authenticate Oath Secured Login() |
 | | private function authenticate Ldap Login() |
 | | private function authenticate Password Login() |
-| | private integer attempts Thresh-hold (with |
+| | private integer attempts Thresh-hold (with setter and getter) |
+| | private array or implements Array Interface user Lockout Rules |
+| | private function lock User |
+| | protected function unlock User |
+| There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed | private array or implements Array Interface lockout Validation Results | store results of the validation as we perform them one by one |
+| | get lockout Validation Results | Get user lockout validation results from the private array |
+| | final protected validate lockout | validate the validity of  the users lockout situation |
 
 Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices
   - hosts
   - address 16
+# 11. **Password expiry frequency component**
+
+| REQUIREMENT |DESIGN|NOTES |
+|---|---|---|
+| **Password expiry frequency component** | private array password History[] | The password history of the user |
+| | private int udf Password Validity Days (with setter and getter) | The days for which a password is valid (with setter and getter) |
+| | private int base Password Validity Days | private int base Password Validity Days |
+| | private int udf Password Repeats (with setter and getter) | User defined password repeat attempts |
+| | private int base Password Repeats | The base password repeats counter, which is default 5. If you use a value less than 5, then this attribute will be used as the password repeats limit |
+ 
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices
+  - hosts 
+  - address 17
+# 13.** SSO {v1.1}**
+
+## 14. **The password hash algorithm should be at least sha256**
+
+| REQUIREMENT |DESIGN|NOTES |
+|---|---|---|
+| The password hash algorithm should be at least sha256 | private array safe Hash Algorithms[] | Array to store safe password has algorithms. Algorithms such as md5 and sha1 will not be included |
+| | private string base Hash Algorithm | the default hash algorithm “sha256” as at time of writing | 
+| | private string udf Hash Algorithm (with setter and getter) | The user defined hash algorithm |
+| | * add other stuff like password salting etc |
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - address 18
+ 
+# 15.** Enforce simple password option when an admin is resetting a users account**
+
+| REQUIREMENT | DESIGN|NOTES |
+|---|---|---|
+| **Simple password option** | private bool simple Password Option | Toggle simple password option on and off. The instruction that this is a password reset is if an actual user who is admin sets password for another user. Admin cannot do this for admin but merely reset the password |
+| | private string base Hash Algorithm | the default hash algorithm “sha256” as at time of writing |
+
+| | private string udf Hash Algorithm (with setter and getter) | The user defined hash algorithm |
+| | * add other stuff like password salting etc |
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - address 19
+
+# 17.** Enforce password change on first log in when an admin changes a users account (not negotiable)**
+| REQUIREMENT | DESIGN|NOTES |
+|---|---|---|
+| Enforce password change on first log in when an admin changes a users account (not negotiable) | private bool is First Login After Reset | Set to true if this is the users first login. This is determined by the system which stores this param in a secure table database side, and flushes the table often |
+| | private function verify First Login After Reset() | Function to verify if this is the first log in after password reset |
+| | private function expire Pending Reset() | Expire this password reset and set user status to suspended | 
+| | private int first Login After Reset Wait Seconds | Number of seconds to wait for a user to reset his account before locking it again | 
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - address 20
+
+**# 16 and 18. Enforce simple password generator**
+| REQUIREMENT |DESIGN|NOTES |
+|---|---|---|
+| **Enforce simple password generator when resetting user accounts** | private bool using Simple Password | if set to true, allows simpler password to be set for user and skip the rigorous validation that would usually take place |
+| | private bool using Simple Generator | Set to true for app to generate a simple password, which admin can then send ot user |  
+| | private int base Simple Generator Length | The base length for a simple generated password, which is random. Should be 4 digits |
+| | private int udf Simple Generator Length | Udf length for simple generated password, which is random. Will be discarded if less than 4 digits |
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - address 21
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
