@@ -225,7 +225,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
-| **Enforce password change on first log in when an admin changes a users account (not negotiable) | private bool is First Login After Reset** | Set to true if this is the users first login. This is determined by the system which stores this param in a secure table database side, and flushes the table often |
+| **Enforce password change on first log in when an admin changes a users account (not negotiable)** | private bool is First Login After Reset | Set to true if this is the users first login. This is determined by the system which stores this param in a secure table database side, and flushes the table often |
 | | private function verify First Login After Reset() | Function to verify if this is the first log in after password reset |
 | | private function expire Pending Reset() | Expire this password reset and set user status to suspended | 
 | | private int first Login After Reset Wait Seconds | Number of seconds to wait for a user to reset his account before locking it again | 
