@@ -2,25 +2,25 @@
 # **1) Stage One**
 ## **a) Initialization**
 
-**Facilitate use of a user Profile Map that maps this services settings to the frameworks in use, e.g. Cu-bi, CodeIgneiter, CakePHP user profile objects/arrays**
+**Facilitate use of a user Profile Map that maps this services settings to the frame works in use, e.g. Cu-bi, CodeIgneiter, CakePHP user profile objects/arrays**
 
 **Initialization**
 
 | REQUIREMENT | DESIGN|DESCRIPTION |
 |---|---|---|
-| **The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset **| private array userprofile | an array to store all the users data |
-| | final protected initializeProfile|a method which initializes the users data, as well as validate it. It is key as it initializes the service with external data. User must manipulate their userprofile map to enable this service utilize it |
+| **The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset **| private array user profile | an array to store all the users data |
+| | final protected initialize Profile|a method which initializes the users data, as well as validate it. It is key as it initializes the service with external data. User must manipulate their user profile map to enable this service utilize it |
 
 # **1) Password Entropy**
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
 | The class should have a **default** (and base) password entropy setting, for which if any weaker one is set shall not be accepted. | private array attribute | store default settings |
-| |The array indices int min_pass_len | minimum password length | 
-| |array uppercase bool toggle int min_upper_len | the uppercase settings -toggle this on or off ,number of chars required of upper,or means no restriction (at least one) |
-| |array lowercase bool toggle int min_lower_len | the lowercase settings , toggle this on or off , number of chars required of lower, or 0 means no restriction (at least one) |
-| |array numbers bool toggle int min_numbers_len | the numbers settings , toggle this on or off , number of digits required of numbers, or 0 means no restriction (at least one) |
-| |array special bool toggle int min_special_len  | the special character settings  toggle this on or off  number of  special chars required of lower, or 0 means no restriction (at least one) |
+| |The array indices int min_pass_Len | minimum password length | 
+| |array uppercase bool toggle int min_upper_Len | the uppercase settings -toggle this on or off ,number of chars required of upper,or means no restriction (at least one) |
+| |array lowercase bool toggle int min_lower_Len | the lowercase settings , toggle this on or off , number of chars required of lower, or 0 means no restriction (at least one) |
+| |array numbers bool toggle int min_numbers_Len | the numbers settings , toggle this on or off , number of digits required of numbers, or 0 means no restriction (at least one) |
+| |array special bool toggle int min_special_Len  | the special character settings  toggle this on or off  number of  special chars required of lower, or 0 means no restriction (at least one) |
 | | final protected bool override attribute |
 | | private initialize base entropy | allow the base entropy usage to be overridden e.g. in a case where we are not in production environment |
 | | final protected get base entropy, returns the entropy array as an array | method to initialize the base entropy to the default settings which are a minimum requirement  method to return the base entropy data structure |
@@ -138,17 +138,32 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 |---|---|---|
 | **Lock out a users account (and optionally for a period of time or until an admin unlocks it) based on violation of system rules **| private integer seconds Lockout (with setter and getter) | The number of seconds for which to lockout a users account |  
 | | Private integer attempts Thresh hold (with setter and getter) | The thresh hold of user login attempts at which a users account is locked out |
-| |  private array or implements Array Interface user Lockout Rules | The sytem rules for which a user may be locked out for. have indices for 
-   - attempts
-   - location  
- The attempts counter must be incremented on each violation of rules in all validations. And the lockout 
- Validation Results method called to evaluate whether the user account should be locked
+| |  private array or implements Array Interface user Lockout Rules | The system rules for which a user may be locked out for. have indices for  - attempts - location The attempts counter must be incremented on each violation of rules in all validations.And the lockout Validation Results method called to evaluate whether the user account should be locked |
 | | private function lock User | Lock the user after violation of rules |
 | | protected function unlock User | Unlock user before expiry of lock period, or on notification to administrator |
-
 | There should be an error message string builder that brings up the error message to be returned in the exception based on the issues found the login days allowed | private array or implements Array Interface lockout Validation Results |store results of the validation as we perform them one by one |  
 | | get lockout Validation Results | Get user lockout validation results from the private array |
 | | final protected validate lockout | validate the validity of  the users lockout situation |
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These supercede group settings Should have two indices
+  - hosts
+  - address 14
+
+# **10) , 12) and 13) Two factor authentication and RSA One time Password and LDAP**
+
+| REQUIREMENT |DESIGN|NOTES |
+|---|---|---|
+| **Implement Two factor authentication and RSA one time password option** | private integer authentication Method (with getters and setters) | The authentication method to use. Validate against the supported authentication methods |
+| | private function set Authentication Method By Host() | 
+| |  private function set Authentication Method By OS() |
+| | private function set Authentication Method By Browser() |
+| | private function set Authentication Method By Device() |
+| | private array or implements Array Interface supported Authentication Methods | Indices are (defined constants or enums)- PASSWORD 
+      - LDAP - OATH_TOKEN GRID - OATH_HOT P - OATH_TOT P - SECURED |
+
+
+
+
 
 
 
