@@ -101,7 +101,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - addresses
 
-**5), 6) and 7)  Allowed Login Days and Time, and Tenor**
+# **5), 6) and 7)  Allowed Login Days and Time, and Tenor**
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
@@ -118,7 +118,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - addresses 12
 
-**# 8) Password reset application (EXTENDS i) Password Entropy)**
+# **8) Password reset application (EXTENDS i) Password Entropy)**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
@@ -132,7 +132,8 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - addresses 13
 
-**# 9) Ability to AUTOMATICALLY lock out a users account based on violations**
+# **9) Ability to AUTOMATICALLY lock out a users account based on violations**
+
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
 | **Lock out a users account (and optionally for a period of time or until an admin unlocks it) based on violation of system rules **| private integer seconds Lockout (with setter and getter) | The number of seconds for which to lockout a users account |  
