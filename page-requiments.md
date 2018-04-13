@@ -8,7 +8,7 @@
 
 | REQUIREMENT | DESIGN|DESCRIPTION |
 |---|---|---|
-| **The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset **| private array user profile | an array to store all the users data |
+| **The service should be initialized with an array containing username, password,hash algorithm, password_history,  date_joined array log,is_locked,time_locked, is_first_login_after_reset** | private array user profile | an array to store all the users data |
 | | final protected initialize Profile|a method which initializes the users data, as well as validate it. It is key as it initializes the service with external data. User must manipulate their user profile map to enable this service utilize it |
 
 # **1) Password Entropy**
@@ -199,7 +199,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
-| The password hash algorithm should be at least sha256 | private array safe Hash Algorithms[] | Array to store safe password has algorithms. Algorithms such as md5 and sha1 will not be included |
+| **The password hash algorithm should be at least sha256** | private array safe Hash Algorithms[] | Array to store safe password has algorithms. Algorithms such as md5 and sha1 will not be included |
 | | private string base Hash Algorithm | the default hash algorithm “sha256” as at time of writing | 
 | | private string udf Hash Algorithm (with setter and getter) | The user defined hash algorithm |
 | | * add other stuff like password salting etc |
@@ -225,7 +225,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
-| Enforce password change on first log in when an admin changes a users account (not negotiable) | private bool is First Login After Reset | Set to true if this is the users first login. This is determined by the system which stores this param in a secure table database side, and flushes the table often |
+| **Enforce password change on first log in when an admin changes a users account (not negotiable) | private bool is First Login After Reset** | Set to true if this is the users first login. This is determined by the system which stores this param in a secure table database side, and flushes the table often |
 | | private function verify First Login After Reset() | Function to verify if this is the first log in after password reset |
 | | private function expire Pending Reset() | Expire this password reset and set user status to suspended | 
 | | private int first Login After Reset Wait Seconds | Number of seconds to wait for a user to reset his account before locking it again | 
