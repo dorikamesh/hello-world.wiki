@@ -180,7 +180,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - address 16
 
-**# 11. Password expiry frequency component**
+# **11. Password expiry frequency component**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
@@ -193,9 +193,9 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices
   - hosts 
   - address 17
-**# 13. SSO {v1.1}**
 
-**## 14. The password hash algorithm should be at least sha256**
+# **13. SSO {v1.1}**
+##**14. The password hash algorithm should be at least sha256**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
@@ -208,7 +208,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - address 18
  
-**#15. Enforce simple password option when an admin is resetting a users account**
+# **15. Enforce simple password option when an admin is resetting a users account**
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
@@ -222,7 +222,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - address 19
 
-**# 17.Enforce password change on first log in when an admin changes a users account (not negotiable)**
+# **17.Enforce password change on first log in when an admin changes a users account (not negotiable)**
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
@@ -235,7 +235,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - address 20
 
-**# 16 and 18. Enforce simple password generator**
+# **16 and 18. Enforce simple password generator**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
