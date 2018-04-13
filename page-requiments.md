@@ -101,7 +101,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - addresses
 
-# **5), 6) and 7)  Allowed Login Days and Time, and Tenor**
+# **5) 6) and 7)  Allowed Login Days and Time, and Tenor**
 
 | REQUIREMENT | DESIGN|NOTES |
 |---|---|---|
@@ -118,7 +118,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - addresses 12
 
-# **8) Password reset application (EXTENDS i) Password Entropy)**
+# **8) Password reset application (EXTENDS I) Password Entropy)**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
