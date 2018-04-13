@@ -139,7 +139,8 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 | | Private integer attempts Thresh hold (with setter and getter) | The thresh hold of user login attempts at which a users account is locked out |
 | |  private array or implements Array Interface user Lockout Rules | The sytem rules for which a user may be locked out for. have indices for 
    - attempts
-   - location   The attempts counter must be incremented on each violation of rules in all validations. And the lockout 
+   - location  
+ The attempts counter must be incremented on each violation of rules in all validations. And the lockout 
  Validation Results method called to evaluate whether the user account should be locked
 | | private function lock User | Lock the user after violation of rules |
 | | protected function unlock User | Unlock user before expiry of lock period, or on notification to administrator |
