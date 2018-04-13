@@ -158,8 +158,21 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 | |  private function set Authentication Method By OS() |
 | | private function set Authentication Method By Browser() |
 | | private function set Authentication Method By Device() |
-| | private array or implements Array Interface supported Authentication Methods | Indices are (defined constants or enums)- PASSWORD 
-      - LDAP - OATH_TOKEN GRID - OATH_HOT P - OATH_TOT P - SECURED |
+| | private array or implements Array Interface supported Authentication Methods | Indices are (defined constants or enums)- PASSWORD - LDAP - OATH_TOKEN GRID - OATH_HOT P - OATH_TOT P - SECURED |
+| | protected function authenticate Login() | This method implements strategy pattern by deciding which authentication methodology to call based on the settings |
+| | private function authenticate Password Login() | 
+| | private function authenticate Ldap Login() |
+| | private function authenticate Oath Token grid Login() |
+| | private function authenticate Oath Hotp Login() |
+| | private function authenticate Oath Totp Login() |
+| | private function authenticate Oath Secured Login() |
+| | private function authenticate Ldap Login() |
+| | private function authenticate Password Login() |
+| | private integer attempts Thresh-hold (with |
+
+Attribute that stores the hosts a user is allowed to log in from. Can be IP addresses or host names. (We’ll need to call helper function to validate these names). These super-cede group settings Should have two indices
+  - hosts
+  - address 16
 
 
 
