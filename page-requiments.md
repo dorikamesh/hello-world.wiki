@@ -149,7 +149,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - hosts
   - address 14
 
-# **10) , 12) and 13) Two factor authentication and RSA One time Password and LDAP**
+# **10) 12) and 13) Two factor authentication and RSA One time Password and LDAP**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
@@ -195,7 +195,7 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
   - address 17
 
 # **13. SSO {v1.1}**
-##**14. The password hash algorithm should be at least sha256**
+# **14. The password hash algorithm should be at least sha256**
 
 | REQUIREMENT |DESIGN|NOTES |
 |---|---|---|
@@ -214,7 +214,6 @@ Attribute that stores the hosts a user is allowed to log in from. Can be IP addr
 |---|---|---|
 | **Simple password option** | private bool simple Password Option | Toggle simple password option on and off. The instruction that this is a password reset is if an actual user who is admin sets password for another user. Admin cannot do this for admin but merely reset the password |
 | | private string base Hash Algorithm | the default hash algorithm “sha256” as at time of writing |
-
 | | private string udf Hash Algorithm (with setter and getter) | The user defined hash algorithm |
 | | * add other stuff like password salting etc |
 
